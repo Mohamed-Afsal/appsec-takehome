@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-12T12:00:00Z",
+  "description": "Baseline of known and accepted findings for the repository. Items here are excluded from CI build failure.",
+  "suppressions": [
+    {
+      "fingerprint": "test-fixtures/legacy_accepted_app.py:generic-api-key-custom:7",
+      "rule_id": "generic-api-key-custom",
+      "file": "test-fixtures/legacy_accepted_app.py",
+      "start_line": 7,
+      "secret_hash": "c1f7b0a70f3f22718e2be35c5c00e12dcf666ae406f52e256bce401dd7d4734a",
+      "rationale": "Legacy read-only mock token used in integration test suite. Accepted risk under SEC-1042.",
+      "ticket": "JIRA-SEC-1042",
+      "status": "ACCEPTED_RISK",
+      "approved_by": "appsec-team"
+    },
+    {
+      "fingerprint": "test-fixtures/legacy_accepted_app.py:generic-api-key:7",
+      "rule_id": "generic-api-key",
+      "file": "test-fixtures/legacy_accepted_app.py",
+      "start_line": 7,
+      "secret_hash": "c1f7b0a70f3f22718e2be35c5c00e12dcf666ae406f52e256bce401dd7d4734a",
+      "rationale": "Default generic rule match for legacy mock token (SEC-1042).",
+      "ticket": "JIRA-SEC-1042",
+      "status": "ACCEPTED_RISK",
+      "approved_by": "appsec-team"
+    },
+    {
+      "fingerprint": "test-fixtures/legacy_accepted_app.py:aws-access-key-custom:10",
+      "rule_id": "aws-access-key-custom",
+      "file": "test-fixtures/legacy_accepted_app.py",
+      "start_line": 10,
+      "secret_hash": "62e15bc059a43a89e6ebbeae938d21c81dc41e97de609f92931a7ff77f8ec26f",
+      "rationale": "Mock AWS staging access key ID used for local mock server tests. Documented under SEC-1088.",
+      "ticket": "JIRA-SEC-1088",
+      "status": "ACCEPTED_RISK",
+      "approved_by": "appsec-team"
+    }
+  ]
+}

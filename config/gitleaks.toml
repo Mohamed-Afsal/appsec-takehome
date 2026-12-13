@@ -1,0 +1,62 @@
+[extend]
+# Inherit Gitleaks default configuration rules
+useDefault = true
+
+[allowlist]
+description = "Global noise reduction & path exclusions"
+paths = [
+    '''(^|/)\.git/''',
+    '''(^|/)artifacts/''',
+    '''(^|/)baseline\.json$''',
+    '''(^|/)README\.md$''',
+    '''(^|/)test-fixtures/clean_.*''',
+    '''(^|/)\.DS_Store$''',
+    '''(^|/)\.vscode/''',
+]
+regexes = [
+    '''(?i)EXAMPLE[_-]?KEY''',
+    '''(?i)DUMMY[_-]?TOKEN''',
+    '''(?i)MOCK[_-]?VALUE''',
+]
+
+# Custom / Explicit Rule Tuning
+
+# 1. AWS Access Token / Secret Key rule with explicit entropy requirement
+[[rules]]
+id = "aws-access-key-custom"
+description = "AWS Access Key ID"
+regex = '''(?i)(?:aws_access_key_id|aws_key_id|access_key)\s*[:=]\s*['"](AKIA[0-9A-Z]{16})['"]'''
+keywords = ["AKIA", "aws_access_key_id"]
+severity = "HIGH"
+
+[[rules]]
+id = "aws-secret-access-key-custom"
+description = "AWS Secret Access Key"
+regex = '''(?i)(?:aws_secret_access_key|aws_secret_key|secret_key)\s*[:=]\s*['"]([0-9a-zA-Z/+=]{40})['"]'''
+keywords = ["aws_secret_access_key"]
+severity = "CRITICAL"
+
+# 2. Generic High-Entropy API Key / Token
+[[rules]]
+id = "generic-api-key-custom"
+description = "Generic High Entropy API Key / Secret Token"
+regex = '''(?i)(?:api_key|apikey|secret_token|auth_token|access_token|client_secret)\s*[:=]\s*['"]([a-zA-Z0-9_\-]{32,64})['"]'''
+keywords = ["api_key", "apikey", "secret_token", "auth_token", "access_token", "client_secret"]
+entropy = 3.5
+severity = "HIGH"
+
+# 3. Slack Webhook / Bot Token
+[[rules]]
+id = "slack-webhook-token"
+description = "Slack Incoming Webhook or Bot Token"
+regex = '''https://hooks\.slack\.com/services/T[a-zA-Z0-9_]{8}/B[a-zA-Z0-9_]{8,12}/[a-zA-Z0-9_]{24}'''
+keywords = ["hooks.slack.com"]
+severity = "HIGH"
+
+# 4. Private RSA / EC / OpenSSH Keys
+[[rules]]
+id = "private-key-custom"
+description = "Private Cryptographic Key"
+regex = '''-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----'''
+keywords = ["BEGIN", "PRIVATE KEY"]
+severity = "CRITICAL"
